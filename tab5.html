@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关联账户</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: #fff;
+            padding: 10px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        .account-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+            background-color: #fff;
+        }
+        
+        .account-title {
+            font-size: 14px;
+            color: #262626;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .account-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        
+        .account-table th,
+        .account-table td {
+            padding: 9px 12px;
+            border: 1px solid #e8e8e8;
+            text-align: left;
+        }
+        
+        .account-table th {
+            background-color: #fafafa;
+            color: #595959;
+            font-weight: 500;
+        }
+        
+        .account-table tr:hover {
+            background-color: #f0f5ff;
+        }
+        
+        .account-table tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+        
+        .account-table tr:first-child th {
+            background-color: #f0f5ff;
+            color: #1890ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="account-section">
+        <h3 class="account-title">账户信息</h3>
+        <table class="account-table">
+            <thead>
+                <tr>
+                    <th>客户号</th>
+                    <th>账号</th>
+                    <th>开户名</th>
+                    <th>开户日期</th>
+                    <th>开户余额</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>10001284739</td>
+                    <td>1</td>
+                    <td>张三</td>
+                    <td>2022-05-15</td>
+                    <td>25,000</td>
+                </tr>
+                <tr>
+                    <td>10001284739</td>
+                    <td>2</td>
+                    <td>张三</td>
+                    <td>2023-01-22</td>
+                    <td>5,000</td>
+                </tr>
+                <tr>
+                    <td>10001284739</td>
+                    <td>3</td>
+                    <td>张三</td>
+                    <td>2021-08-30</td>
+                    <td>100,000</td>
+                </tr>
+                <tr>
+                    <td>10001284739</td>
+                    <td>4</td>
+                    <td>张三</td>
+                    <td>2022-11-18</td>
+                    <td>50,000</td>
+                </tr>
+                <tr>
+                    <td>10001284739</td>
+                    <td>5</td>
+                    <td>张三</td>
+                    <td>2020-06-05</td>
+                    <td>0</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

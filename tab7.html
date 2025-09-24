@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聚类分析</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: #fff;
+            padding: 10px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        .cluster-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .cluster-title {
+            font-size: 16px;
+            color: #262626;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            font-weight: 600;
+        }
+        
+        .query-section {
+            background-color: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        
+        .query-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .query-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 200px;
+        }
+        
+        .query-item label {
+            font-size: 12px;
+            color: #595959;
+            display: flex;
+            align-items: center;
+        }
+        
+        .required-mark {
+            color: #ff4d4f;
+            margin-right: 4px;
+        }
+        
+        .query-item input,
+        .query-item select,
+        .query-item .model-multiselect {
+            padding: 6px 10px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 12px;
+            background-color: #fff;
+            transition: all 0.3s;
+        }
+        
+        .query-item input:focus,
+        .query-item select:focus,
+        .query-item .model-multiselect:focus-within {
+            border-color: #1890ff;
+            box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+            outline: none;
+        }
+        
+        .query-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            align-items: center;
+            padding-top: 8px;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .btn-primary {
+            padding: 6px 16px;
+            background-color: #1890ff;
+            border: 1px solid #1890ff;
+            color: #fff;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 32px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #40a9ff;
+            border-color: #40a9ff;
+        }
+        
+        .btn-default {
+            padding: 6px 16px;
+            background-color: #fff;
+            border: 1px solid #d9d9d9;
+            color: #595959;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 32px;
+            transition: all 0.3s;
+        }
+        
+        .btn-default:hover {
+            border-color: #1890ff;
+            color: #1890ff;
+        }
+        
+        .btn-icon {
+            width: 14px;
+            height: 14px;
+            margin-right: 4px;
+        }
+        
+        .model-multiselect {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-height: 32px;
+            align-items: center;
+            padding: 4px 10px;
+        }
+        
+        .model-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: #595959;
+        }
+        
+        .model-checkbox input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+        
+        .table-container {
+            background-color: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        
+        .cluster-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        
+        .cluster-table th {
+            background-color: #fafafa;
+            padding: 10px;
+            text-align: left;
+            font-weight: 600;
+            color: #262626;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .cluster-table td {
+            padding: 10px;
+            border-bottom: 1px solid #f0f0f0;
+            color: #595959;
+        }
+        
+        .cluster-table tbody tr:hover {
+            background-color: #fafafa;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 12px;
+            gap: 8px;
+            font-size: 12px;
+            color: #595959;
+        }
+        
+        .pagination button {
+            padding: 4px 8px;
+            border: 1px solid #d9d9d9;
+            background-color: #fff;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .pagination button:hover:not(:disabled) {
+            border-color: #1890ff;
+            color: #1890ff;
+        }
+        
+        .pagination button:disabled {
+            cursor: not-allowed;
+            color: #bfbfbf;
+        }
+        
+        .pagination input {
+            width: 40px;
+            text-align: center;
+            padding: 2px;
+            border: 1px solid #d9d9d9;
+            border-radius: 2px;
+        }
+        
+        .pagination select {
+            padding: 2px;
+            border: 1px solid #d9d9d9;
+            border-radius: 2px;
+        }
+        
+        .empty-data {
+            text-align: center;
+            padding: 40px;
+            color: #8c8c8c;
+            font-size: 12px;
+        }
+        
+        .tooltip {
+            position: relative;
+            cursor: help;
+        }
+        
+        .tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.75);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        
+        .tooltip:hover::after {
+            opacity: 1;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .query-row {
+                flex-direction: column;
+            }
+            
+            .query-item {
+                min-width: auto;
+            }
+            
+            .table-container {
+                overflow-x: auto;
+            }
+            
+            .pagination {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cluster-container">
+        <h2 class="cluster-title">聚类分析</h2>
+        
+        <!-- 查询区域 -->
+        <div class="query-section">
+            <div class="query-row">
+                <div class="query-item">
+                    <label for="data-date"><span class="required-mark">*</span>数据日期</label>
+                    <input type="text" id="data-date" placeholder="">
+                </div>
+                <div class="query-item">
+                    <label for="model-name"><span class="required-mark">*</span>模型名称</label>
+                    <div class="model-multiselect">
+                        <div class="model-checkbox">
+                            <input type="checkbox" id="model1">
+                            <label for="model1">客户风险聚类模型</label>
+                        </div>
+                        <div class="model-checkbox">
+                            <input type="checkbox" id="model2">
+                            <label for="model2">交易行为聚类模型</label>
+                        </div>
+                        <div class="model-checkbox">
+                            <input type="checkbox" id="model3">
+                            <label for="model3">账户关联聚类模型</label>
+                        </div>
+                        <div class="model-checkbox">
+                            <input type="checkbox" id="model4">
+                            <label for="model4">异常模式识别模型</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="query-actions">
+                <button class="btn-primary">
+                    <svg class="btn-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.4-87.9-212.1-56.6-56.7-132-87.9-212.1-87.9s-155.5 31.3-212.1 87.9C143.2 256.5 112 331.8 112 412c0 80.1 31.3 155.5 87.9 212.1C256.5 680.8 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a8.2 8.2 0 0 0 11.6 0l43.6-43.5a8.2 8.2 0 0 0 0-11.6zM570.4 570.4C528 612.8 471.3 636 412 636s-116-23.2-158.4-65.6C211.2 528 188 471.3 188 412s23.3-116.1 65.6-158.4C296 211.3 352.7 188 412 188s116.1 23.2 158.4 65.6C636 296 659.2 352.7 659.2 412s-23.3 116.1-65.6 158.4z" />
+                    </svg>
+                    查询
+                </button>
+                <button class="btn-default">
+                    <svg class="btn-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M810.6 242.6c-12.5-12.5-32.8-12.5-45.3 0l-146 146-146-146c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l146 146-146 146c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l146-146 146 146c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-146-146 146-146c12.5-12.5 12.5-32.8 0-45.3z" />
+                    </svg>
+                    重置
+                </button>
+            </div>
+        </div>
+        
+        <!-- 数据表格区域 -->
+        <div class="table-container">
+            <table class="cluster-table">
+                <thead>
+                    <tr>
+                        <th>数据日期</th>
+                        <th>客户号</th>
+                        <th>模型编号</th>
+                        <th>模型名称</th>
+                        <th>指标编号</th>
+                        <th>指标名称</th>
+                        <th>指标值</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2023-06-30</td>
+                        <td>CUST2023001</td>
+                        <td>MODEL001</td>
+                        <td>客户风险聚类模型</td>
+                        <td>IND001</td>
+                        <td>交易频率聚类</td>
+                        <td>高风险组</td>
+                    </tr>
+                    <tr>
+                        <td>2023-06-30</td>
+                        <td>CUST2023001</td>
+                        <td>MODEL001</td>
+                        <td>客户风险聚类模型</td>
+                        <td>IND002</td>
+                        <td>交易金额聚类</td>
+                        <td>中高风险组</td>
+                    </tr>
+                    <tr>
+                        <td>2023-06-30</td>
+                        <td>CUST2023002</td>
+                        <td>MODEL002</td>
+                        <td>交易行为聚类模型</td>
+                        <td>IND003</td>
+                        <td>交易对手聚类</td>
+                        <td>异常组</td>
+                    </tr>
+                    <tr>
+                        <td>2023-06-30</td>
+                        <td>CUST2023003</td>
+                        <td>MODEL003</td>
+                        <td>账户关联聚类模型</td>
+                        <td>IND004</td>
+                        <td>关联密度聚类</td>
+                        <td>高密度组</td>
+                    </tr>
+                    <tr>
+                        <td>2023-06-30</td>
+                        <td>CUST2023004</td>
+                        <td>MODEL001</td>
+                        <td>客户风险聚类模型</td>
+                        <td>IND001</td>
+                        <td>交易频率聚类</td>
+                        <td>低风险组</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <!-- 分页控件 -->
+            <div class="pagination">
+                <button disabled>首页</button>
+                <button disabled>上一页</button>
+                <span>跳至</span>
+                <input type="text" value="1" readonly>
+                <span>，共有 1 页</span>
+                <button disabled>下一页</button>
+                <button disabled>末页</button>
+                <select>
+                    <option value="15">15</option>
+                    <option value="30">30</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

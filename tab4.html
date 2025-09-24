@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可疑案例信息</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 10px;
+        }
+        
+        .case-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .case-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            background-color: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+        }
+        
+        .case-header h2 {
+            font-size: 16px;
+            color: #262626;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .case-header img {
+            margin-right: 10px;
+        }
+        
+        .query-section {
+            background-color: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+        }
+        
+        .query-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .query-item {
+            display: flex;
+            align-items: center;
+            margin-right: 25px;
+            margin-bottom: 10px;
+        }
+        
+        .query-item label {
+            font-size: 12px;
+            color: #595959;
+            margin-right: 8px;
+            white-space: nowrap;
+        }
+        
+        .query-item input[type="text"] {
+            width: 180px;
+            padding: 4px 8px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 12px;
+            height: 28px;
+        }
+        
+        .query-item select {
+            width: 180px;
+            padding: 4px 8px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 12px;
+            height: 28px;
+            background-color: #fff;
+        }
+        
+        .query-item input[type="radio"] {
+            margin-right: 5px;
+        }
+        
+        .query-item .radio-label {
+            margin-right: 15px;
+            margin-left: 2px;
+        }
+        
+        .query-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .btn-primary {
+            background-color: #1890ff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 16px;
+            font-size: 12px;
+            cursor: pointer;
+            height: 32px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-primary:hover {
+            background-color: #40a9ff;
+        }
+        
+        .btn-default {
+            background-color: #fff;
+            color: #333;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            padding: 6px 16px;
+            font-size: 12px;
+            cursor: pointer;
+            height: 32px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-default:hover {
+            border-color: #40a9ff;
+            color: #40a9ff;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        
+        .data-table th {
+            background-color: #e6f7ff;
+            color: #262626;
+            font-weight: 600;
+            font-size: 12px;
+            text-align: left;
+            padding: 10px 15px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        
+        .data-table td {
+            font-size: 12px;
+            color: #595959;
+            padding: 10px 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .data-table tr:hover {
+            background-color: #f0f5ff;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            font-size: 12px;
+            color: #595959;
+        }
+        
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pagination-controls button {
+            background-color: #fff;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 12px;
+            cursor: pointer;
+            height: 24px;
+        }
+        
+        .pagination-controls button:disabled {
+            color: #d9d9d9;
+            cursor: not-allowed;
+        }
+        
+        .pagination-controls input[type="text"] {
+            width: 50px;
+            padding: 2px 4px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 12px;
+            height: 24px;
+            text-align: center;
+        }
+        
+        .pagination-size {
+            display: flex;
+            align-items: center;
+        }
+        
+        .pagination-size select {
+            padding: 2px 4px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 12px;
+            height: 24px;
+            background-color: #fff;
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 12px;
+        }
+        
+        .btn-icon {
+            width: 14px;
+            height: 14px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+        
+        .required-mark {
+            color: #ff4d4f;
+            margin-right: 2px;
+        }
+        
+        .radio-group {
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="case-container">
+        <div class="case-header">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 0L10.5 4H16L11.5 6.5L14 11L10 9L8 13L6 9L2 11L4.5 6.5L0 4H5.5L8 0Z" fill="#1890ff"/>
+            </svg>
+            <h2>可疑案例信息</h2>
+        </div>
+        
+        <div class="query-section">
+            <div class="query-row">
+                <div class="query-item">
+                    <label for="data-date"><span class="required-mark">*</span>数据日期</label>
+                    <input type="text" id="data-date" placeholder="">
+                </div>
+                <div class="query-item">
+                    <label for="identify-org">甄别机构</label>
+                    <input type="text" id="identify-org" placeholder="">
+                </div>
+                <div class="query-item">
+                    <label for="crime-type">涉罪类型</label>
+                    <select id="crime-type">
+                        <option value="">--请选择--</option>
+                        <option value="money-laundering">洗钱</option>
+                        <option value="terror-financing">恐怖融资</option>
+                        <option value="corruption">腐败</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                <div class="query-item">
+                    <label>上报状态</label>
+                    <div class="radio-group">
+                        <input type="radio" id="unfiled" name="report-status" value="unfiled">
+                        <label for="unfiled" class="radio-label">未归档</label>
+                        <input type="radio" id="filed" name="report-status" value="filed" checked>
+                        <label for="filed" class="radio-label">已归档</label>
+                    </div>
+                </div>
+                <div class="query-actions">
+                    <button class="btn-primary">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" class="btn-icon">
+                            <path d="M13.7071 11.7071C13.3166 12.0976 12.6834 12.0976 12.2929 11.7071L10.5 9.91421L5.5 4.91421L7.29289 3.12132C7.68342 2.73079 7.68342 2.09762 7.29289 1.70709C6.90237 1.31657 6.2692 1.31657 5.87868 1.70709L1.70711 5.87868C1.31657 6.2692 1.31657 6.90237 1.70711 7.29289C2.09762 7.68342 2.73079 7.68342 3.12132 7.29289L5.5 4.91421L10.5 9.91421L12.2929 8.12132C12.6834 7.73079 13.3166 7.73079 13.7071 8.12132C14.0976 8.51184 14.0976 9.14501 13.7071 9.53553L13.7071 11.7071Z" fill="white"/>
+                        </svg>
+                        查询
+                    </button>
+                    <button class="btn-default">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" class="btn-icon">
+                            <path d="M7 0C3.13401 0 0 3.13401 0 7C0 10.866 3.13401 14 7 14C10.866 14 14 10.866 14 7C14 3.13401 10.866 0 7 0ZM7 12C4.23858 12 2 9.76142 2 7C2 4.23858 4.23858 2 7 2C9.76142 2 12 4.23858 12 7C12 9.76142 9.76142 12 7 12Z" fill="#333"/>
+                            <path d="M11.5303 2.46967C11.8232 2.76256 11.8232 3.23744 11.5303 3.53033L8.53033 6.53033C8.23744 6.82322 7.76256 6.82322 7.46967 6.53033L6.46967 5.53033C6.17678 5.23744 6.17678 4.76256 6.46967 4.46967C6.76256 4.17678 7.23744 4.17678 7.53033 4.46967L8.06066 5L10.4697 2.53033C10.7626 2.23744 11.2374 2.23744 11.5303 2.46967Z" fill="#333"/>
+                        </svg>
+                        重置
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>数据日期</th>
+                    <th>案例编号</th>
+                    <th>案例种类</th>
+                    <th>主客户</th>
+                    <th>涉罪类型</th>
+                    <th>甄别机构</th>
+                    <th>案例日期</th>
+                    <th>创建方式</th>
+                    <th>状态</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="9" class="no-data">No records to view</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="pagination">
+            <div class="pagination-controls">
+                <button disabled>&lt;&lt;</button>
+                <button disabled>&lt;</button>
+                <span>跳至</span>
+                <input type="text" value="1" readonly>
+                <span>, 共有 0 页</span>
+                <button disabled>&gt;</button>
+                <button disabled>&gt;&gt;</button>
+            </div>
+            <div class="pagination-size">
+                <span>15</span>
+                <select>
+                    <option value="10">10</option>
+                    <option value="15" selected>15</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

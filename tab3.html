@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>客户标签</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: #fff;
+            padding: 10px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        .tab-section {
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 15px;
+            color: #262626;
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            background-color: #e6f7ff;
+            border-left: 3px solid #1890ff;
+            font-weight: 600;
+        }
+        
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 15px;
+            background-color: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+        }
+        
+        .tag-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: #f0f0f0;
+            color: #666;
+            font-size: 13px;
+            border-radius: 16px;
+            border: 1px solid #d9d9d9;
+        }
+    </style>
+</head>
+<body>
+    <div class="tab-section">
+        <h3 class="section-title">标签信息</h3>
+        <div class="tags-container">
+            <span class="tag-badge">疑似测试交易</span>
+            <span class="tag-badge">疑似IP异常交易</span>
+            <span class="tag-badge">交易金额巨大</span>
+            <span class="tag-badge">大额现金交易</span>
+            <span class="tag-badge">交易规模与经营规模/代码</span>
+            <span class="tag-badge">分配转入第一转出，取消第三转入分配转出</span>
+            <span class="tag-badge">10日内凌晨发生转出，取消止步</span>
+            <span class="tag-badge">境外单笔POS账户余额买入</span>
+            <span class="tag-badge">一个月内收到多个个人汇款（特定金额）异常</span>
+            <span class="tag-badge">1个月内个人账户收到多家公司转入</span>
+        </div>
+    </div>
+</body>
+</html>
